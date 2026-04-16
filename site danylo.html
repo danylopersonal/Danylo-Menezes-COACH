@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danylo William | Personal Trainer & Performance Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(59,130,246,0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px -10px rgba(59,130,246,0.5);
+        }
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .stat-number {
+            background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+        .service-icon {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(14,165,233,0.1));
+            border: 1px solid rgba(59,130,246,0.2);
+        }
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(0,0,0,0.8);
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden">
+
+    <!-- Noise Overlay -->
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 nav-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-bold tracking-tighter">DW</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest hidden sm:block">Performance</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-sm text-gray-300 hover:text-white transition-colors">Sobre</a>
+                    <a href="#formacao" class="text-sm text-gray-300 hover:text-white transition-colors">Formação</a>
+                    <a href="#servicos" class="text-sm text-gray-300 hover:text-white transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="text-sm text-gray-300 hover:text-white transition-colors">Diferenciais</a>
+                    <a href="#contato" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold text-white">
+                        Começar Agora
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-white/10">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#sobre" class="block text-sm text-gray-300 py-2">Sobre</a>
+                <a href="#formacao" class="block text-sm text-gray-300 py-2">Formação</a>
+                <a href="#servicos" class="block text-sm text-gray-300 py-2">Serviços</a>
+                <a href="#diferenciais" class="block text-sm text-gray-300 py-2">Diferenciais</a>
+                <a href="#contato" class="block btn-primary px-6 py-3 rounded-full text-sm font-semibold text-center mt-4">Começar Agora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="hero-glow"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-950/20 via-black to-black z-0"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+            <div class="scroll-reveal active">
+                <p class="text-blue-400 text-sm font-semibold tracking-[0.3em] uppercase mb-6">
+                    Personal Trainer & Performance Specialist
+                </p>
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 gradient-text">
+                    Transformando corpos<br>
+                    <span class="text-white">com ciência, estratégia</span><br>
+                    <span class="text-blue-400">e consistência.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+                    Personal Trainer especializado em biomecânica, fisiologia e performance. 
+                    <span class="text-white font-medium">Resultados mensuráveis para quem leva o treino a sério.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#contato" class="btn-primary px-10 py-4 rounded-full text-lg font-bold text-white shadow-lg shadow-blue-500/25">
+                        Começar minha transformação
+                    </a>
+                    <a href="#sobre" class="px-10 py-4 rounded-full text-lg font-medium text-white border border-white/20 hover:bg-white/5 transition-all">
+                        Conhecer método
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto scroll-reveal">
+                <div class="text-center">
+                    <div class="stat-number text-4xl md:text-5xl mb-2">5+</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider">Anos de experiência</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number text-4xl md:text-5xl mb-2">200+</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider">Vidas transformadas</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number text-4xl md:text-5xl mb-2">100%</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider">Comprometimento</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number text-4xl md:text-5xl mb-2">Ciência</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider">Base comprovada</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <p class="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4">Sobre Mim</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 leading-tight">
+                        Disciplina é o meu idioma.<br>
+                        <span class="text-gray-400">Resultados são a minha moeda.</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                        <p>
+                            Meu nome é <strong class="text-white">Danylo William</strong>, tenho 25 anos e dedico minha vida à transformação física e mental dos meus clientes. Não sou apenas um personal trainer — sou um arquiteto de performance.
+                        </p>
+                        <p>
+                            Minha trajetória começou nos ginásios, onde aprendi que <span class="text-white font-semibold">disciplina vence talento quando talento não trabalha duro</span>. Cada cliente que assumo compromisso é um projeto de excelência. Não aceito média. Não aceito desculpas. Aceito apenas quem está pronto para o próximo nível.
+                        </p>
+                        <p>
+                            Trabalho com clientes de alto padrão que entendem que transformação real exige investimento — de tempo, de energia, de suor. Minha missão é clara: <span class="text-blue-400 font-semibold">transformar vidas através de treino baseado em ciência, disciplina inabalável e estratégia personalizada.</span>
+                        </p>
+                    </div>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="h-1 w-20 bg-gradient-to-r from-blue-500 to-transparent"></div>
+                        <span class="text-sm text-gray-500 uppercase tracking-widest">Danylo William</span>
+                    </div>
+                </div>
+                <div class="scroll-reveal relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent rounded-3xl blur-3xl"></div>
+                    <div class="relative bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-3xl p-8 md:p-12">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-white/5 rounded-2xl p-6 border border-white/5">
+                                <i data-lucide="target" class="w-8 h-8 text-blue-400 mb-4"></i>
+                                <h3 class="text-white font-bold mb-2">Foco Absoluto</h3>
+                                <p class="text-sm text-gray-400">Zero distrações. Cada sessão é uma oportunidade de evolução.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-6 border border-white/5">
+                                <i data-lucide="trending-up" class="w-8 h-8 text-blue-400 mb-4"></i>
+                                <h3 class="text-white font-bold mb-2">Resultados Reais</h3>
+                                <p class="text-sm text-gray-400">Métricas claras, progresso mensurável, transformação visível.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-6 border border-white/5">
+                                <i data-lucide="brain" class="w-8 h-8 text-blue-400 mb-4"></i>
+                                <h3 class="text-white font-bold mb-2">Mentalidade Forte</h3>
+                                <p class="text-sm text-gray-400">O corpo segue a mente. Treinamos ambos com intensidade.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-6 border border-white/5">
+                                <i data-lucide="shield" class="w-8 h-8 text-blue-400 mb-4"></i>
+                                <h3 class="text-white font-bold mb-2">Compromisso Total</h3>
+                                <p class="text-sm text-gray-400">Estou com você em cada repetição, em cada conquista.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Education Section -->
+    <section id="formacao" class="py-24 md:py-32 bg-gradient-to-b from-black via-blue-950/10 to-black">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4">Formação Multidisciplinar</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    Conhecimento que <span class="text-blue-400">transcende</span> o comum
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    Minha formação única combina ciência do movimento, tecnologia e saúde holística. 
+                    Isso me permite ver o que outros não veem.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Education Card 1 -->
+                <div class="scroll-reveal card-hover bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="graduation-cap" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Educação Física</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Licenciatura e Bacharelado completos. Base sólida em pedagogia do movimento, anatomia aplicada e metodologia do treino.
+                        </p>
+                        <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Formação Base</span>
+                    </div>
+                </div>
+
+                <!-- Education Card 2 -->
+                <div class="scroll-reveal card-hover bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="activity" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Cinesiologia & Biomecânica</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Especialização avançada em análise do movimento humano. Entendo como cada articulação responde à carga e como otimizar padrões motores.
+                        </p>
+                        <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Especialização</span>
+                    </div>
+                </div>
+
+                <!-- Education Card 3 -->
+                <div class="scroll-reveal card-hover bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="network" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Redes de Computadores</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Formação técnica em TI que me proporciona pensamento sistêmico, análise de dados e abordagem estratégica para resolução de problemas complexos.
+                        </p>
+                        <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Background Tech</span>
+                    </div>
+                </div>
+
+                <!-- Education Card 4 -->
+                <div class="scroll-reveal card-hover bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group md:col-span-2 lg:col-span-1">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="heart-pulse" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Terapia Ocupacional</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Em formação. Ampliando minha compreensão sobre funcionalidade humana, reabilitação e qualidade de vida. Objetivo: ser referência no Brasil.
+                        </p>
+                        <span class="text-xs text-green-400 font-semibold uppercase tracking-wider">Em Andamento</span>
+                    </div>
+                </div>
+
+                <!-- Advantage Box -->
+                <div class="scroll-reveal md:col-span-2 lg:col-span-2 bg-gradient-to-br from-blue-600/20 to-blue-900/20 border border-blue-500/30 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+                        <div class="service-icon w-16 h-16 rounded-xl flex items-center justify-center shrink-0 bg-blue-500/20">
+                            <i data-lucide="zap" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-3">A Vantagem Multidisciplinar</h3>
+                            <p class="text-gray-300 leading-relaxed">
+                                Enquanto outros trainers seguem protocolos genéricos, eu aplico <span class="text-blue-400 font-semibold">pensamento crítico de TI</span> para analisar dados do seu corpo, 
+                                <span class="text-blue-400 font-semibold">conhecimento de biomecânica</span> para executar movimentos perfeitos, e 
+                                <span class="text-blue-400 font-semibold">visão de terapeuta</span> para prevenir lesões e maximizar funcionalidade. 
+                                Isso é ciência aplicada à performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4">Serviços Exclusivos</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    Não vendo treinos.<br>
+                    <span class="text-gray-400">Vendo <span class="text-white">transformação</span>.</span>
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    Cada serviço é desenhado para quem exige excelência e está disposto a pagar o preço da grandeza.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="scroll-reveal card-hover group relative bg-gradient-to-b from-gray-900 to-black border border-white/10 rounded-3xl p-8 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-blue-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Presencial</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Personal Training Presencial</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Treino one-to-one em ambiente controlado. Cada sessão é uma masterclass de execução perfeita, 
+                            com correção postural em tempo real e progressão planejada. Para quem quer o acompanhamento mais 
+                            próximo possível.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Análise biomecânica detalhada
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Periodização científica
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Acompanhamento nutricional básico
+                            </li>
+                        </ul>
+                        <button class="w-full py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition-all group-hover:border-blue-500/50">
+                            Consultar disponibilidade
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="scroll-reveal card-hover group relative bg-gradient-to-b from-gray-900 to-black border border-white/10 rounded-3xl p-8 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-blue-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                                <i data-lucide="smartphone" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Digital</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Consultoria Online</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Programa completo de treino digital com suporte contínuo. Ideal para quem tem disciplina própria 
+                            mas precisa de direção profissional. Inclui vídeos explicativos, ajustes semanais e comunicação direta.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Programa personalizado mensal
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Biblioteca de exercícios em vídeo
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Suporte via app 24/7
+                            </li>
+                        </ul>
+                        <button class="w-full py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition-all group-hover:border-blue-500/50">
+                            Saber mais
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="scroll-reveal card-hover group relative bg-gradient-to-b from-blue-950/30 to-black border border-blue-500/30 rounded-3xl p-8 overflow-hidden shadow-lg shadow-blue-500/10">
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-blue-500 text-black text-xs font-bold px-3 py-1 rounded-full">Premium</span>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center bg-blue-500/20">
+                                <i data-lucide="crown" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Exclusivo</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Acompanhamento Individualizado</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Experiência completa de transformação. Combina treino presencial, consultoria online, 
+                            análise de composição corporal regular e mentoria de lifestyle. Vagas limitadas. 
+                            Para quem quer o melhor.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Todos os benefícios dos outros planos
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Avaliações físicas quinzenais
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Mentoria de mindset e disciplina
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+                                Acesso direto e prioritário
+                            </li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-full text-white font-semibold">
+                            Aplicar para vaga
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Differentials Section -->
+    <section id="diferenciais" class="py-24 md:py-32 bg-gradient-to-b from-black via-gray-900/50 to-black">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-3xl blur-2xl"></div>
+                        <div class="relative bg-gray-900 border border-white/10 rounded-3xl p-8 space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="microscope" class="w-6 h-6 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Abordagem Científica</h3>
+                                    <p class="text-gray-400 text-sm">Cada treino é baseado em evidências. Nada de achismos ou modismos de internet. Fisiologia pura.</p>
+                                </div>
+                            </div>
+                            <div class="h-px bg-white/10"></div>
+                            <div class="flex items-start gap-4">
+                                <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="eye" class="w-6 h-6 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Atenção Milimétrica</h3>
+                                    <p class="text-gray-400 text-sm">Observo cada detalhe: da angulação do pé à contração do músculo. Execução perfeita ou nada.</p>
+                                </div>
+                            </div>
+                            <div class="h-px bg-white/10"></div>
+                            <div class="flex items-start gap-4">
+                                <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="user-check" class="w-6 h-6 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Accountability Real</h3>
+                                    <p class="text-gray-400 text-sm">Não te deixo desistir. Cobrança diária, acompanhamento de métricas, ajustes constantes.</p>
+                                </div>
+                            </div>
+                            <div class="h-px bg-white/10"></div>
+                            <div class="flex items-start gap-4">
+                                <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="fingerprint" class="w-6 h-6 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">100% Personalizado</h3>
+                                    <p class="text-gray-400 text-sm">Seu corpo, sua história, seus objetivos. Planos genéricos são para amadores. Você é único.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal order-1 lg:order-2">
+                    <p class="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4">Diferenciais</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 leading-tight">
+                        O que me separa<br>
+                        <span class="text-blue-400">da média</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        O mercado está cheio de "influencers fitness" vendendo planilhas genéricas. Eu ofereço algo raro: 
+                        <span class="text-white font-semibold">excelência técnica com comprometimento humano.</span>
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Não acredito em atalhos. Acredito em consistência, ciência e trabalho duro. Meus clientes não compram apenas um treino — 
+                        eles compram acesso à minha obsessão por resultados, à minha formação multidisciplinar, e à minha promessa de que 
+                        vou estar lá em cada passo da jornada.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white mb-1">0</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Planilhas genéricas</div>
+                        </div>
+                        <div class="h-12 w-px bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white mb-1">∞</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Dedicação</div>
+                        </div>
+                        <div class="h-12 w-px bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white mb-1">100%</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Personalizado</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Section -->
+    <section class="py-24 md:py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-950/20 via-black to-black"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                <p class="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4">Transformação Total</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    Mudamos três pilares<br>
+                    <span class="text-gray-400">simultaneamente</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="scroll-reveal text-center p-8">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500/20 to-blue-600/5 border border-blue-500/20 flex items-center justify-center">
+                        <i data-lucide="flame" class="w-10 h-10 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Corpo</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Transformação física mensurável: composição corporal, força, resistência, mobilidade. 
+                        Resultados visíveis que você vê no espelho e sente na pele.
+                    </p>
+                </div>
+                <div class="scroll-reveal text-center p-8">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500/20 to-blue-600/5 border border-blue-500/20 flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="w-10 h-10 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Mente</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Disciplina fortalecida, hábitos reestruturados, mentalidade de crescimento. 
+                        O treino esculpe não só músculos, mas caráter e resiliência.
+                    </p>
+                </div>
+                <div class="scroll-reveal text-center p-8">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500/20 to-blue-600/5 border border-blue-500/20 flex items-center justify-center">
+                        <i data-lucide="sun" class="w-10 h-10 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Estilo de Vida</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Mudanças sustentáveis que duram para sempre. Integração do treino à rotina, 
+                        sono otimizado, nutrição inteligente. Uma nova forma de viver.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- CTA Section -->
+    <section id="contato" class="py-24 md:py-32 relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/30 via-black to-black"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10 text-center scroll-reveal">
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                Se você quer <span class="text-blue-400">resultados reais</span>,<br>
+                <span class="text-gray-400">o processo começa agora.</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Não espere o "momento certo". Ele nunca chega. A decisão de mudar é agora. 
+                Preencha o formulário abaixo e inicie sua transformação.
+            </p>
+            
+            <form class="max-w-lg mx-auto space-y-4 mb-12 text-left">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Nome" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors">
+                    <input type="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors">
+                </div>
+                <input type="tel" placeholder="WhatsApp" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors">
+                <select class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-gray-400 focus:outline-none focus:border-blue-500/50 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled selected>Qual serviço te interessa?</option>
+                    <option value="presencial">Personal Training Presencial</option>
+                    <option value="online">Consultoria Online</option>
+                    <option value="premium">Acompanhamento Individualizado (Premium)</option>
+                </select>
+                <textarea placeholder="Conte-me brevemente sobre seus objetivos..." rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors resize-none"></textarea>
+                <button type="submit" class="w-full btn-primary py-4 rounded-xl text-lg font-bold text-white shadow-lg shadow-blue-500/25 mt-4">
+                    Quero mudar meu corpo
+                </button>
+            </form>
+
+            <p class="text-sm text-gray-500">
+                Resposta em até 24 horas. Vagas limitadas para garantir qualidade exclusiva.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 bg-black">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-bold tracking-tighter">DW</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest">Performance</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <p class="text-sm text-gray-600">
+                    © 2024 Danylo William. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Obrigado pelo interesse! Entrarei em contato em breve para iniciarmos sua avaliação.');
+        });
+
+        // Parallax effect for hero glow
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroGlow = document.querySelector('.hero-glow');
+            if (heroGlow) {
+                heroGlow.style.transform = `translate(-50%, -50%) translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
